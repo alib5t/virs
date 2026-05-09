@@ -1,0 +1,31 @@
+# pubspec.yaml
+
+name: my_app
+description: A new Flutter project.
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  video_player: ^2.9.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/videos/1.mp4
+    - assets/videos/2.mp4
+    - assets/videos/3.mp4
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
