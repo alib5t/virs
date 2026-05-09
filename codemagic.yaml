@@ -1,0 +1,40 @@
+workflows:
+  flutter-build:
+    name: Flutter Android + iOS Build (Unsigned)
+    max_build_duration: 60
+
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+
+    cache:
+      cache_paths:
+        - ~/.pub-cache
+        - ios/Pods
+
+    scripts:
+      - name: Get dependencies
+        script: flutter pub get
+
+      - name: Clean build
+        script: flutter clean
+
+      # ANDROID APK
+      - name: Build Android APK
+        script: flutter build apk --release
+
+      # iOS build (unsigned)
+      - name: Build iOS (no codesign)
+        script: |
+          flutter build ios --release --no-codesign
+
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/ios/iphoneos/Runner.app
+      - build/ios/iphoneos/Runner.app.dSYM.zip
+
+    publishing:
+      email:
+        recipients:
+          - alimehel157@gmail.com
